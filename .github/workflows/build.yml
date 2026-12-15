@@ -1,3 +1,4 @@
+
 name: build
 on: [push, workflow_dispatch]
 jobs:
@@ -10,8 +11,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Install NDK
-        run: sdkmanager "ndk;27.0.12077973"
+        with:
+          packages: 'platform-tools'
+      - name: Accept licenses & Install NDK
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "ndk;27.0.12077973"
       - name: Build native binaries
         run: |
           NDK="$ANDROID_SDK_ROOT/ndk/27.0.12077973"
